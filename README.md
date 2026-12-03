@@ -6,7 +6,19 @@
 
 النسخة المنشورة: **https://mohammedalhinaki-cloud.github.io/project/**
 
-يتولى مسار العمل `.github/workflows/deploy.yml` تشغيل الاختبارات وبناء التطبيق ونشره تلقائياً عند كل تحديث على فرع `main`. يجب أن يكون مصدر GitHub Pages في إعدادات المستودع هو **GitHub Actions**، ويستخدم التطبيق المسار الأساسي `/project/` المتوافق مع رابط المستودع.
+يتولى مسار العمل `.github/workflows/deploy.yml` تشغيل الاختبارات وبناء التطبيق ونشره تلقائياً عند كل تحديث على فرع `main`. يجب أن يكون مصدر GitHub Pages في إعدادات المستودع هو **GitHub Actions**. يمرر مسار العمل `VITE_BASE_PATH=/project/` أثناء البناء ليتوافق مع رابط المستودع.
+
+## النشر على Cloudflare Pages
+
+استخدم الإعدادات التالية في مشروع Cloudflare Pages:
+
+- **Framework preset:** Vite
+- **Build command:** `npm run build`
+- **Build output directory:** `dist`
+- **Root directory:** اتركه فارغاً أو `/`
+- **Node.js version:** 22 (أضف متغير البيئة `NODE_VERSION=22` عند الحاجة)
+
+لا تضبط `VITE_BASE_PATH` في Cloudflare؛ القيمة الافتراضية `/` تجعل روابط JavaScript وCSS والخطوط تعمل من جذر نطاق `pages.dev` أو النطاق المخصص. ضبطها على `/project/` في Cloudflare يؤدي إلى طلب ملفات غير موجودة وظهور صفحة بيضاء.
 
 ## التشغيل
 
